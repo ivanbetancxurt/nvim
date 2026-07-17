@@ -14,12 +14,6 @@ Before cloning this config, you need:
   sudo apt install neovim
   ```
 
-- **Git** — For cloning this repo and lazy.nvim's plugin management
-  ```bash
-  # Usually pre-installed on most systems
-  git --version
-  ```
-
 ### Recommended
 - **ripgrep** (`rg`) — For Telescope's live grep feature
   ```bash

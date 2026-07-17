@@ -27,7 +27,7 @@ Before cloning this config, you need:
 
 ## Installation
 
-1. **Clone into your nvim config directory:**
+1. **Clone into your nvim config directory**
 
 2. **Start Neovim:**
    ```bash

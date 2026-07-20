@@ -1,7 +1,5 @@
 # Neovim Configuration
 
-Before cloning this config, you need:
-
 ### Required
 - **Neovim** (v0.9+) — The editor itself
   ```bash

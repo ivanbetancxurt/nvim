@@ -1,7 +1,5 @@
 # Neovim Configuration
 
-## Prerequisites
-
 Before cloning this config, you need:
 
 ### Required

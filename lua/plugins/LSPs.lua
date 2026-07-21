@@ -14,7 +14,7 @@ return {
         },
         config = function()
             require("mason-lspconfig").setup({
-                ensure_installed = { "lua_ls", "basedpyright", "eslint", "vtsls", "cssls" },
+                ensure_installed = { "lua_ls", "basedpyright", "eslint", "vtsls", "cssls", "sqls" },
             })
         end
     },
@@ -70,7 +70,11 @@ return {
                 capabilities = capabilities,
             })
 
-            vim.lsp.enable('lua_ls', 'basedpyright', 'vtsls', 'eslint', 'cssls')
+            vim.lsp.config('sqls', {
+                capabilities = capabilities,
+            })
+
+            vim.lsp.enable('lua_ls', 'basedpyright', 'vtsls', 'eslint', 'cssls', 'sqls')
             vim.api.nvim_create_autocmd("LspAttach", {
                 callback = function(ev)
                     vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = ev.buf })

@@ -47,15 +47,8 @@ return {
 			dashboard.button("q", "←  Quit Neovim", ":qa<CR>"),
 		}
 
-		local function footer()
-			return "無爲"
-		end
-
-		dashboard.section.footer.val = footer()
-
-		dashboard.section.footer.opts.hl = "Type"
-		dashboard.section.header.opts.hl = "Comment"
-		dashboard.section.buttons.opts.hl = "Keyword"
+		dashboard.section.header.opts.hl = "String"
+		dashboard.section.buttons.opts.hl = "String"
 
 		dashboard.opts.opts.noautocmd = true
 		alpha.setup(dashboard.opts)

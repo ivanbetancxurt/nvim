@@ -48,7 +48,9 @@ return {
 		}
 
 		dashboard.section.header.opts.hl = "String"
-		dashboard.section.buttons.opts.hl = "String"
+        for _, b in ipairs(dashboard.section.buttons.val) do
+            b.opts.hl_shortcut = "String"
+        end
 
 		dashboard.opts.opts.noautocmd = true
 		alpha.setup(dashboard.opts)

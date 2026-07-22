@@ -10,6 +10,11 @@
   sudo apt install neovim
   ```
 
+- **tree-sitter-cli** — For syntax highlighting (Note: the Homebrew `tree-sitter` formula only ships the library, not the CLI)
+  ```bash
+  npm install -g tree-sitter-cli
+  ```
+
 ### Recommended
 - **ripgrep** (`rg`) — For Telescope's live grep feature
   ```bash

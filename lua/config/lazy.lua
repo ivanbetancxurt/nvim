@@ -42,7 +42,10 @@ local nvimtreeconfig = {
       sorter = "case_sensitive",
     },
     view = {
-      width = 40,
+      width = function()
+        local width = math.floor(vim.o.columns * 0.2)
+        return math.max(30, math.min(width, 50))
+      end,
     },
     renderer = {
       group_empty = true,

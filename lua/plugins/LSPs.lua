@@ -14,7 +14,7 @@ return {
         },
         config = function()
             require("mason-lspconfig").setup({
-                ensure_installed = { "lua_ls", "basedpyright", "eslint", "vtsls", "cssls", "sqls", "jsonls", "yamlls", "jdtls" },
+                ensure_installed = { "lua_ls", "pyright", "eslint", "vtsls", "cssls", "sqls", "jsonls", "yamlls", "jdtls" },
             })
         end
     },
@@ -32,12 +32,12 @@ return {
                 }
             })
 
-            vim.lsp.config("basedpyright", {
+            vim.lsp.config("pyright", {
                 capabilities = capabilities,
                 settings = {
-                    basedpyright = {
-                        typeCheckingMode = "off",
+                    python = {
                         analysis = {
+                            typeCheckingMode = "off",
                             -- Only analyze files you actually have open, instead
                             -- of indexing the entire workspace tree (venvs, etc.)
                             diagnosticMode = "openFilesOnly",
@@ -86,7 +86,7 @@ return {
                 capabilities = capabilities,
             })
 
-            vim.lsp.enable('lua_ls', 'basedpyright', 'vtsls', 'eslint', 'cssls', 'jsonls', 'yamlls', 'jdtls', 'sqls')
+            vim.lsp.enable('lua_ls', 'pyright', 'vtsls', 'eslint', 'cssls', 'jsonls', 'yamlls', 'jdtls', 'sqls')
             vim.api.nvim_create_autocmd("LspAttach", {
                 callback = function(ev)
                     vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = ev.buf })

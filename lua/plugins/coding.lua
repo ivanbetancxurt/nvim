@@ -137,4 +137,8 @@ return {
 		end,
 	},
 
+    -- Auto surround
+    {
+        "tpope/vim-surround"
+    }
 }

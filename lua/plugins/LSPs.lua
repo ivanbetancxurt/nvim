@@ -14,7 +14,7 @@ return {
         },
         config = function()
             require("mason-lspconfig").setup({
-                ensure_installed = { "lua_ls", "pyright", "eslint", "vtsls", "cssls", "sqls", "jsonls", "yamlls", "jdtls" },
+                ensure_installed = { "lua_ls", "pyright", "eslint", "vtsls", "cssls", "sqls", "jsonls", "yamlls", "jdtls", "clangd" },
             })
         end
     },
@@ -82,11 +82,22 @@ return {
                 capabilities = capabilities,
             })
 
+            vim.lsp.config('clangd', {
+                capabilities = capabilities,
+                cmd = {
+                    "clangd",
+                    "--background-index",
+                    "--clang-tidy",
+                    "--header-insertion=iwyu",
+                    "--fallback-style={BasedOnStyle: LLVM, IndentWidth: 4}",
+                },
+            })
+
             vim.lsp.config('sqls', {
                 capabilities = capabilities,
             })
 
-            vim.lsp.enable('lua_ls', 'pyright', 'vtsls', 'eslint', 'cssls', 'jsonls', 'yamlls', 'jdtls', 'sqls')
+            vim.lsp.enable({ 'lua_ls', 'pyright', 'vtsls', 'eslint', 'cssls', 'jsonls', 'yamlls', 'jdtls', 'sqls', 'clangd' })
             vim.api.nvim_create_autocmd("LspAttach", {
                 callback = function(ev)
                     vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = ev.buf })

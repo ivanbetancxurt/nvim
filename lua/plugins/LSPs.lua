@@ -14,7 +14,7 @@ return {
         },
         config = function()
             require("mason-lspconfig").setup({
-                ensure_installed = { "lua_ls", "pyright", "eslint", "vtsls", "cssls", "sqls", "jsonls", "yamlls", "jdtls", "clangd" },
+                ensure_installed = { "lua_ls", "pyright", "eslint", "vtsls", "cssls", "sqls", "jsonls", "yamlls", "jdtls", "clangd", "gopls" },
             })
         end
     },
@@ -93,11 +93,44 @@ return {
                 },
             })
 
+            vim.lsp.config('gopls', {
+                capabilities = capabilities,
+                settings = {
+                    gopls = {
+                        gofumpt = true,            -- stricter superset of gofmt
+                        usePlaceholders = true,    -- fill in func params on completion
+                        staticcheck = true,        -- extra lint diagnostics
+                        completeUnimported = true, -- complete + auto-import unimported packages
+                        analyses = { unusedparams = true, shadow = true },
+                    },
+                },
+            })
+
+            -- Go: organize imports + format on save
+            vim.api.nvim_create_autocmd("BufWritePre", {
+                pattern = "*.go",
+                callback = function(ev)
+                    local client = vim.lsp.get_clients({ bufnr = ev.buf, name = "gopls" })[1]
+                    if not client then return end
+
+                    local params = vim.lsp.util.make_range_params(0, client.offset_encoding)
+                    params.context = { only = { "source.organizeImports" }, diagnostics = {} }
+                    local res = client:request_sync("textDocument/codeAction", params, 1000, ev.buf)
+                    for _, action in ipairs((res and res.result) or {}) do
+                        if action.edit then
+                            vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
+                        end
+                    end
+
+                    vim.lsp.buf.format({ bufnr = ev.buf, name = "gopls", async = false })
+                end,
+            })
+
             vim.lsp.config('sqls', {
                 capabilities = capabilities,
             })
 
-            vim.lsp.enable({ 'lua_ls', 'pyright', 'vtsls', 'eslint', 'cssls', 'jsonls', 'yamlls', 'jdtls', 'sqls', 'clangd' })
+            vim.lsp.enable({ 'lua_ls', 'pyright', 'vtsls', 'eslint', 'cssls', 'jsonls', 'yamlls', 'jdtls', 'sqls', 'clangd', 'gopls' })
             vim.api.nvim_create_autocmd("LspAttach", {
                 callback = function(ev)
                     vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = ev.buf })

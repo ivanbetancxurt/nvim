@@ -47,6 +47,23 @@ return {
                 }
             })
 
+            -- mason-lspconfig auto-enables every installed server, so basedpyright
+            -- runs too. It reads `basedpyright.analysis` (not `python.analysis`)
+            -- and defaults to the very strict "recommended" mode.
+            vim.lsp.config("basedpyright", {
+                capabilities = capabilities,
+                settings = {
+                    basedpyright = {
+                        analysis = {
+                            -- "off" | "basic" | "standard" | "strict" | "recommended" | "all"
+                            typeCheckingMode = "standard",
+                            diagnosticMode = "openFilesOnly",
+                            useLibraryCodeForTypes = true,
+                        },
+                    },
+                },
+            })
+
             vim.lsp.config('vtsls', {
                 capabilities = capabilities,
                 settings = {
